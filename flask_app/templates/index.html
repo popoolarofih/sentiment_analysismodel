@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENT-ANAL // ELECTION SENTIMENT CLASSIFIER</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- IBM Plex Mono — brutalist workhorse font -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── BRUTALIST CSS VARIABLES ── */
+    :root {
+      --black:   #0a0a0a;
+      --white:   #f2ede4;
+      --yellow:  #f5d800;
+      --red:     #e63329;
+      --green:   #1aad3e;
+      --grey:    #bebebe;
+      --border:  3px solid var(--black);
+      --border-thick: 5px solid var(--black);
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-sans: 'Space Grotesk', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--white);
+      color: var(--black);
+      font-family: var(--font-mono);
+      margin: 0;
+      padding: 0;
+      /* Raw grain texture */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* ── HEADER ── */
+    .brut-header {
+      background: var(--black);
+      color: var(--yellow);
+      border-bottom: var(--border-thick);
+      padding: 0;
+    }
+    .brut-header .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+    }
+    .brut-header .header-text {
+      padding: 24px 32px;
+      border-right: var(--border-thick);
+    }
+    .brut-header h1 {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .brut-header .header-meta {
+      font-size: 0.72rem;
+      color: var(--grey);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .brut-header .header-badge {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 120px;
+    }
+    .brut-header .header-badge .badge-num {
+      font-size: 2rem;
+      line-height: 1;
+      display: block;
+    }
+
+    /* ── NAV STRIP ── */
+    .brut-nav {
+      background: var(--yellow);
+      border-bottom: var(--border-thick);
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .brut-nav a {
+      display: block;
+      padding: 10px 24px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--black);
+      text-decoration: none;
+      border-right: 3px solid var(--black);
+      white-space: nowrap;
+      transition: background 0.1s;
+    }
+    .brut-nav a:hover, .brut-nav a.active {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    /* ── LAYOUT ── */
+    .brut-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      min-height: calc(100vh - 140px);
+      border-left: var(--border-thick);
+      border-right: var(--border-thick);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .brut-main   { border-right: var(--border-thick); }
+    .brut-sidebar { background: var(--black); color: var(--white); }
+
+    /* ── SECTION HEADINGS ── */
+    .brut-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 8px 20px;
+      border-bottom: var(--border);
+      margin: 0;
+    }
+
+    /* ── PANELS ── */
+    .brut-panel {
+      border-bottom: var(--border-thick);
+      padding: 28px 32px;
+    }
+    .brut-panel-sm {
+      border-bottom: 3px solid var(--black);
+      padding: 20px 24px;
+    }
+
+    /* ── TEXTAREA ── */
+    .brut-textarea {
+      width: 100%;
+      background: var(--white);
+      border: var(--border-thick);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 16px;
+      resize: vertical;
+      min-height: 130px;
+      color: var(--black);
+      outline: none;
+      transition: box-shadow 0.15s;
+    }
+    .brut-textarea:focus {
+      box-shadow: 6px 6px 0 var(--black);
+    }
+    .char-count {
+      font-size: 0.68rem;
+      text-align: right;
+      margin-top: 6px;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .char-count.over { color: var(--red); font-weight: 700; }
+
+    /* ── MODEL SELECTOR ── */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0;
+      border: var(--border-thick);
+      margin-top: 16px;
+    }
+    .model-option {
+      border-right: 3px solid var(--black);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.1s;
+      user-select: none;
+    }
+    .model-option:last-child { border-right: none; }
+    .model-option:hover { background: #e8e3db; }
+    .model-option.selected {
+      background: var(--black);
+      color: var(--yellow);
+    }
+    .model-option.unavailable {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .model-option input[type="radio"] { display: none; }
+    .model-name {
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      display: block;
+    }
+    .model-type {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 3px;
+      opacity: 0.6;
+    }
+    .model-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+      background: var(--green);
+    }
+    .model-dot.unavailable { background: var(--red); }
+
+    /* ── SUBMIT BUTTON ── */
+    .brut-btn {
+      background: var(--yellow);
+      color: var(--black);
+      border: var(--border-thick);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.08s;
+      box-shadow: 4px 4px 0 var(--black);
+      margin-top: 20px;
+    }
+    .brut-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--black);
+    }
+    .brut-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+    .brut-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 4px 4px 0 var(--black);
+    }
+
+    /* ── RESULT BOX ── */
+    #result-box { display: none; }
+
+    .verdict-strip {
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: var(--border-thick);
+    }
+    .verdict-strip.positive { background: var(--green); color: #fff; }
+    .verdict-strip.negative { background: var(--red);   color: #fff; }
+    .verdict-strip.neutral  { background: var(--yellow); color: var(--black); }
+
+    .verdict-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .verdict-label {
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .verdict-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    /* ── PROBABILITY BARS ── */
+    .prob-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 54px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .prob-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prob-track {
+      height: 18px;
+      background: #ddd;
+      border: 2px solid var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      transition: width 0.5s cubic-bezier(.22,1,.36,1);
+      position: absolute;
+      left: 0; top: 0;
+    }
+    .prob-fill.positive { background: var(--green); }
+    .prob-fill.negative { background: var(--red); }
+    .prob-fill.neutral  { background: var(--yellow); }
+    .prob-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* ── CLEAN TEXT ── */
+    .clean-text-box {
+      background: #e8e3db;
+      border: 3px solid var(--black);
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      word-break: break-word;
+      margin-top: 4px;
+    }
+
+    /* ── HISTORY (sidebar) ── */
+    .history-item {
+      border-bottom: 2px solid #333;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .history-item:hover { background: #1a1a1a; }
+    .history-tweet {
+      font-size: 0.78rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 300px;
+    }
+    .history-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .hist-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 2px solid;
+    }
+    .hist-badge.positive { color: var(--green); border-color: var(--green); }
+    .hist-badge.negative { color: var(--red);   border-color: var(--red); }
+    .hist-badge.neutral  { color: var(--yellow); border-color: var(--yellow); }
+    .hist-model {
+      font-size: 0.6rem;
+      color: #666;
+      text-transform: uppercase;
+    }
+    .no-history {
+      padding: 32px 20px;
+      font-size: 0.75rem;
+      color: #555;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESULTS TABLE ── */
+    .brut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .brut-table th {
+      background: var(--black);
+      color: var(--yellow);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      border-right: 2px solid #333;
+    }
+    .brut-table td {
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--black);
+      border-right: 2px solid var(--black);
+    }
+    .brut-table tr:nth-child(even) td { background: #ede8e0; }
+    .brut-table tr:first-child td { background: #fff7cc; font-weight: 700; }
+    .metric-val { font-weight: 700; }
+
+    /* ── LOADING SPINNER ── */
+    .brut-loader {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .brut-loader.active { display: flex; }
+    .loader-blocks {
+      display: flex;
+      gap: 4px;
+    }
+    .loader-block {
+      width: 12px;
+      height: 20px;
+      background: var(--black);
+      animation: loaderPulse 0.8s infinite alternate;
+    }
+    .loader-block:nth-child(2) { animation-delay: 0.15s; }
+    .loader-block:nth-child(3) { animation-delay: 0.3s; }
+    .loader-block:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes loaderPulse {
+      from { opacity: 0.2; transform: scaleY(0.5); }
+      to   { opacity: 1;   transform: scaleY(1); }
+    }
+
+    /* ── FOOTER ── */
+    .brut-footer {
+      background: var(--black);
+      color: var(--grey);
+      border-top: var(--border-thick);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: var(--red);
+      border-bottom: var(--border-thick);
+      padding: 8px 0;
+    }
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerScroll 25s linear infinite;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .ticker span { padding: 0 40px; }
+    @keyframes tickerScroll {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+
+    /* ── ERROR BOX ── */
+    .brut-error {
+      background: var(--red);
+      color: #fff;
+      border: var(--border-thick);
+      padding: 14px 20px;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      display: none;
+    }
+    .brut-error.active { display: block; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .brut-layout { grid-template-columns: 1fr; }
+      .brut-sidebar { border-top: var(--border-thick); }
+      .header-inner { grid-template-columns: 1fr; }
+      .brut-header .header-badge { border-top: var(--border-thick); border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="brut-header">
+  <div class="header-inner">
+    <div class="header-text">
+      <h1>SENT-ANAL<br>// ELECTION CLASSIFIER</h1>
+      <div class="header-meta">
+        Oyewale Kozeem Ajibola &nbsp;|&nbsp; FUNAAB B.Sc. Computer Science 2026
+        &nbsp;|&nbsp; NLP Sentiment Analysis System
+      </div>
+    </div>
+    <div class="header-badge">
+      <span class="badge-num">5</span>
+      MODELS<br>LOADED
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV ── -->
+<nav class="brut-nav">
+  <a href="#predict-section" class="active">[ PREDICT ]</a>
+  <a href="#results-section">[ RESULTS ]</a>
+  <a href="/health" target="_blank">[ SYS STATUS ]</a>
+</nav>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>⬛ SENTIMENT ANALYSIS ON ELECTION-BASED DATASET</span>
+    <span>⬛ 2021 JAPANESE HOUSE OF REPRESENTATIVES ELECTION</span>
+    <span>⬛ LIBERAL DEMOCRATIC PARTY (LDP)</span>
+    <span>⬛ MODELS: LR · SVM · NAIVE BAYES · BiLSTM · DistilBERT</span>
+    <span>⬛ FUNAAB B.SC COMPUTER SCIENCE 2026</span>
+    <span>⬛ SENTIMENT ANALYSIS ON ELECTION-BASED DATASET</span>
+  </div>
+</div>
+
+<!-- ── MAIN LAYOUT ── -->
+<div class="brut-layout">
+
+  <!-- LEFT: MAIN PANEL -->
+  <main class="brut-main">
+
+    <!-- PREDICT SECTION -->
+    <div id="predict-section">
+      <p class="brut-section-title">// 01 — INPUT TWEET</p>
+      <div class="brut-panel">
+        <label for="tweet-input" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;display:block;margin-bottom:10px;">
+          Enter election-related tweet text:
+        </label>
+        <textarea
+          id="tweet-input"
+          class="brut-textarea"
+          maxlength="1000"
+          placeholder="e.g. The LDP has completely failed to address the needs of ordinary citizens. Time for change!"
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span>/1000 CHARS</div>
+
+        <!-- MODEL SELECTOR -->
+        <p class="brut-section-title" style="margin-top:20px;border-top:3px solid var(--black);">// 02 — SELECT MODEL</p>
+        <div class="model-grid" id="model-grid">
+          {% for model in models %}
+          <label class="model-option {% if not model.available %}unavailable{% endif %} {% if loop.first and model.available %}selected{% endif %}"
+                 data-model="{{ model.id }}"
+                 onclick="selectModel(this)">
+            <input type="radio" name="model" value="{{ model.id }}" {% if loop.first %}checked{% endif %}
+                   {% if not model.available %}disabled{% endif %} />
+            <span class="model-name">
+              <span class="model-dot {% if not model.available %}unavailable{% endif %}"></span>
+              {{ model.label }}
+            </span>
+            <span class="model-type">{{ model.type }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <!-- SUBMIT -->
+        <button class="brut-btn" id="predict-btn" onclick="runPrediction()">
+          ▶ RUN ANALYSIS
+        </button>
+
+        <!-- LOADER -->
+        <div class="brut-loader" id="loader">
+          <div class="loader-blocks">
+            <div class="loader-block"></div>
+            <div class="loader-block"></div>
+            <div class="loader-block"></div>
+            <div class="loader-block"></div>
+          </div>
+          CLASSIFYING...
+        </div>
+
+        <!-- ERROR -->
+        <div class="brut-error" id="error-box"></div>
+      </div>
+
+      <!-- RESULT BOX -->
+      <div id="result-box">
+        <p class="brut-section-title">// 03 — CLASSIFICATION RESULT</p>
+
+        <!-- VERDICT STRIP -->
+        <div class="verdict-strip" id="verdict-strip">
+          <div class="verdict-icon" id="verdict-icon">■</div>
+          <div>
+            <div class="verdict-label" id="verdict-label">—</div>
+            <div class="verdict-sub" id="verdict-sub">SENTIMENT CLASS</div>
+          </div>
+        </div>
+
+        <!-- PROBABILITIES (if available) -->
+        <div id="prob-section" class="brut-panel" style="display:none;">
+          <p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:16px;">
+            CLASS PROBABILITIES
+          </p>
+          <div class="prob-row">
+            <span class="prob-label" style="color:var(--green)">POS</span>
+            <div class="prob-track"><div class="prob-fill positive" id="prob-pos" style="width:0%"></div></div>
+            <span class="prob-pct" id="pct-pos">—</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label" style="color:#888">NEU</span>
+            <div class="prob-track"><div class="prob-fill neutral" id="prob-neu" style="width:0%"></div></div>
+            <span class="prob-pct" id="pct-neu">—</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label" style="color:var(--red)">NEG</span>
+            <div class="prob-track"><div class="prob-fill negative" id="prob-neg" style="width:0%"></div></div>
+            <span class="prob-pct" id="pct-neg">—</span>
+          </div>
+        </div>
+
+        <!-- CLEANED TEXT -->
+        <div class="brut-panel">
+          <p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:8px;">
+            PREPROCESSED INPUT (after cleaning + tokenization)
+          </p>
+          <div class="clean-text-box" id="clean-text-box">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS TABLE SECTION -->
+    <div id="results-section">
+      <p class="brut-section-title">// 04 — MODEL PERFORMANCE COMPARISON</p>
+      <div class="brut-panel" style="overflow-x:auto;">
+        {% if results %}
+        <table class="brut-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>MODEL</th>
+              <th>ACCURACY</th>
+              <th>PRECISION</th>
+              <th>RECALL</th>
+              <th>F1-SCORE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in results %}
+            <tr>
+              <td style="font-weight:700;color:#999;">{{ loop.index }}</td>
+              <td style="font-weight:700;">{{ r.model }}</td>
+              <td class="metric-val">{{ "%.2f"|format(r.accuracy * 100) }}%</td>
+              <td class="metric-val">{{ "%.4f"|format(r.precision) }}</td>
+              <td class="metric-val">{{ "%.4f"|format(r.recall) }}</td>
+              <td class="metric-val">{{ "%.4f"|format(r.f1) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p style="font-size:0.65rem;color:#999;margin-top:12px;text-transform:uppercase;letter-spacing:0.06em;">
+          ⬛ Row 1 = best performing model. Results from training run saved in outputs/model_comparison.csv
+        </p>
+        {% else %}
+        <div style="padding:24px;text-align:center;font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:0.08em;">
+          No results found. Run <code>python main.py</code> to train models first.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="brut-sidebar">
+    <p class="brut-section-title" style="color:var(--yellow);border-bottom:2px solid #333;">// PREDICTION HISTORY</p>
+    <div id="history-list">
+      <div class="no-history">— NO PREDICTIONS YET —<br><br>Run a classification to see history here.</div>
+    </div>
+
+    <!-- SYSTEM INFO -->
+    <p class="brut-section-title" style="color:var(--yellow);border-bottom:2px solid #333;border-top:3px solid #333;">// SYSTEM INFO</p>
+    <div class="brut-panel-sm">
+      <div style="font-size:0.7rem;color:var(--grey);line-height:2;">
+        <div><span style="color:#555;">PROJECT:</span> Election Sentiment Analysis</div>
+        <div><span style="color:#555;">DATASET:</span> 2021 Japan HoR Election Tweets</div>
+        <div><span style="color:#555;">PARTY:</span> Liberal Democratic Party (LDP)</div>
+        <div><span style="color:#555;">CLASSES:</span> Positive · Neutral · Negative</div>
+        <div><span style="color:#555;">SPLIT:</span> 80% Train / 20% Test</div>
+        <div><span style="color:#555;">VECTORIZER:</span> TF-IDF (ngram 1–2)</div>
+        <div><span style="color:#555;">TRANSFORMER:</span> DistilBERT-base-uncased</div>
+        <div><span style="color:#555;">FRAMEWORK:</span> Flask + PyTorch + sklearn</div>
+        <div><span style="color:#555;">AUTHOR:</span> Oyewale Kozeem Ajibola</div>
+        <div><span style="color:#555;">SCHOOL:</span> FUNAAB, 2026</div>
+      </div>
+    </div>
+
+    <!-- QUICK EXAMPLES -->
+    <p class="brut-section-title" style="color:var(--yellow);border-bottom:2px solid #333;border-top:3px solid #333;">// QUICK EXAMPLES</p>
+    <div>
+      {% set examples = [
+        ("The LDP has completely failed the working class with empty promises.", "negative"),
+        ("Great leadership shown during the election campaign this year.", "positive"),
+        ("Polling stations are now open across Japan for the general election.", "neutral"),
+      ] %}
+      {% for text, hint in examples %}
+      <div class="history-item" onclick="loadExample(`{{ text }}`)">
+        <div class="history-tweet">{{ text }}</div>
+        <div class="history-meta">
+          <span class="hist-badge {{ hint }}">{{ hint }}</span>
+          <span class="hist-model">EXAMPLE</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </aside>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="brut-footer">
+  <span>⬛ SENT-ANAL // FUNAAB B.Sc. Computer Science 2026</span>
+  <span>Oyewale Kozeem Ajibola</span>
+</footer>
+
+<!-- ── SCRIPTS ── -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── State ──
+  let predictionHistory = [];
+  let selectedModel = document.querySelector('.model-option.selected')?.dataset.model || 'Logistic_Regression';
+
+  // ── Character counter ──
+  const textarea  = document.getElementById('tweet-input');
+  const charCount = document.getElementById('char-count');
+  textarea.addEventListener('input', () => {
+    const n = textarea.value.length;
+    charCount.textContent = n;
+    charCount.parentElement.classList.toggle('over', n > 950);
+  });
+
+  // ── Model selector ──
+  function selectModel(el) {
+    if (el.classList.contains('unavailable')) return;
+    document.querySelectorAll('.model-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+    selectedModel = el.dataset.model;
+  }
+
+  // ── Load example ──
+  function loadExample(text) {
+    textarea.value = text;
+    charCount.textContent = text.length;
+    textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    textarea.focus();
+  }
+
+  // ── Run prediction ──
+  async function runPrediction() {
+    const text = textarea.value.trim();
+    if (!text) { showError('Please enter some tweet text.'); return; }
+
+    setLoading(true);
+    hideError();
+    document.getElementById('result-box').style.display = 'none';
+
+    try {
+      const res  = await fetch('/predict', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ text, model: selectedModel }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError(data.error || 'Prediction failed.');
+        return;
+      }
+
+      renderResult(data, text);
+      addHistory(text, data);
+
+    } catch (err) {
+      showError('Network error: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // ── Render result ──
+  function renderResult(data, originalText) {
+    const box = document.getElementById('result-box');
+    box.style.display = 'block';
+
+    // Verdict strip
+    const strip = document.getElementById('verdict-strip');
+    strip.className = `verdict-strip ${data.label}`;
+    document.getElementById('verdict-icon').textContent  = data.icon;
+    document.getElementById('verdict-label').textContent = data.label.toUpperCase();
+    document.getElementById('verdict-sub').textContent   = `Classified by: ${data.model.replace('_',' ')}`;
+
+    // Probabilities
+    const probSection = document.getElementById('prob-section');
+    if (data.probabilities && Object.keys(data.probabilities).length > 0) {
+      probSection.style.display = 'block';
+      const p = data.probabilities;
+      setBar('prob-pos', 'pct-pos', p.positive || 0);
+      setBar('prob-neu', 'pct-neu', p.neutral  || 0);
+      setBar('prob-neg', 'pct-neg', p.negative || 0);
+    } else {
+      probSection.style.display = 'none';
+    }
+
+    // Clean text
+    document.getElementById('clean-text-box').textContent = data.clean_text || '—';
+
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setBar(fillId, pctId, value) {
+    setTimeout(() => {
+      document.getElementById(fillId).style.width = value + '%';
+    }, 50);
+    document.getElementById(pctId).textContent = value + '%';
+  }
+
+  // ── History ──
+  function addHistory(text, data) {
+    predictionHistory.unshift({ text, data, time: new Date() });
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = document.getElementById('history-list');
+    if (predictionHistory.length === 0) {
+      list.innerHTML = '<div class="no-history">— NO PREDICTIONS YET —</div>';
+      return;
+    }
+    list.innerHTML = predictionHistory.slice(0, 10).map((item, i) => `
+      <div class="history-item" onclick="reloadHistory(${i})">
+        <div class="history-tweet">${escHtml(item.text)}</div>
+        <div class="history-meta">
+          <span class="hist-badge ${item.data.label}">${item.data.label}</span>
+          <span class="hist-model">${item.data.model.replace('_',' ')}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function reloadHistory(i) {
+    const item = predictionHistory[i];
+    textarea.value = item.text;
+    charCount.textContent = item.text.length;
+    renderResult(item.data, item.text);
+  }
+
+  // ── UI helpers ──
+  function setLoading(on) {
+    document.getElementById('loader').classList.toggle('active', on);
+    document.getElementById('predict-btn').disabled = on;
+  }
+  function showError(msg) {
+    const el = document.getElementById('error-box');
+    el.textContent = '⬛ ERROR: ' + msg;
+    el.classList.add('active');
+  }
+  function hideError() {
+    document.getElementById('error-box').classList.remove('active');
+  }
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Enter key ──
+  textarea.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') runPrediction();
+  });
+</script>
+</body>
+</html>

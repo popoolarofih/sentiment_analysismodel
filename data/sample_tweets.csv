@@ -1,0 +1,301 @@
+tweet_id,text,label,timestamp,user_id,retweet_count,like_count
+1000000,The LDP has done a great job managing the economy this year!,positive,2021-10-01 00:00:00,user_8270,51,348
+1000001,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-02 01:00:00,user_6390,71,188
+1000002,Great leadership shown during the election campaign.,positive,2021-10-03 02:00:00,user_6734,82,214
+1000003,The candidate's speech was inspiring and full of hope.,positive,2021-10-04 03:00:00,user_5426,74,87
+1000004,I'm proud to vote for a party that supports growth.,positive,2021-10-05 04:00:00,user_9322,21,308
+1000005,Excellent work by the ruling party on infrastructure.,positive,2021-10-06 05:00:00,user_1769,87,491
+1000006,The government has shown strong commitment to the people.,positive,2021-10-07 06:00:00,user_7949,1,191
+1000007,Optimistic about Japan's future under this leadership!,positive,2021-10-08 07:00:00,user_6051,20,160
+1000008,Voted today — proud to support stable governance!,positive,2021-10-09 08:00:00,user_5555,57,21
+1000009,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-10 09:00:00,user_7396,88,48
+1000010,Impressed by the candidate's stance on climate policy.,positive,2021-10-11 10:00:00,user_9666,58,169
+1000011,Finally a party that listens to the working class.,positive,2021-10-12 11:00:00,user_3047,91,187
+1000012,The debate was won convincingly by the LDP today.,positive,2021-10-13 12:00:00,user_1189,61,174
+1000013,Great momentum going into election day!,positive,2021-10-14 13:00:00,user_4005,50,363
+1000014,I believe this administration will bring real change.,positive,2021-10-15 14:00:00,user_8734,63,130
+1000015,The LDP has failed us again with empty promises.,negative,2021-10-16 15:00:00,user_4556,50,134
+1000016,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-17 16:00:00,user_6393,3,88
+1000017,"Another election, another disappointment from the government.",negative,2021-10-18 17:00:00,user_9433,8,345
+1000018,They don't care about ordinary citizens at all!,negative,2021-10-19 18:00:00,user_3612,1,339
+1000019,Broken promises and wasted tax money — time for change!,negative,2021-10-20 19:00:00,user_7235,59,454
+1000020,The economy is suffering under this administration.,negative,2021-10-21 20:00:00,user_1775,46,34
+1000021,This candidate has no real plan for the future.,negative,2021-10-22 21:00:00,user_4152,35,49
+1000022,Tired of the same politicians making the same mistakes.,negative,2021-10-23 22:00:00,user_4943,3,1
+1000023,"The LDP only cares about big corporations, not people.",negative,2021-10-24 23:00:00,user_2021,5,53
+1000024,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-25 00:00:00,user_4843,53,476
+1000025,Voting against the ruling party after years of failure.,negative,2021-10-26 01:00:00,user_7873,43,161
+1000026,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-27 02:00:00,user_5297,61,483
+1000027,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-28 03:00:00,user_8629,86,251
+1000028,"No vision, no accountability. Time to vote them out.",negative,2021-10-29 04:00:00,user_2016,61,295
+1000029,They lied about education reform and nothing changed.,negative,2021-10-30 05:00:00,user_8892,79,236
+1000030,The election results will be announced tomorrow.,neutral,2021-10-01 06:00:00,user_9529,52,279
+1000031,Today is election day in Japan.,neutral,2021-10-02 07:00:00,user_5859,59,379
+1000032,The LDP is one of the major political parties in Japan.,neutral,2021-10-03 08:00:00,user_9684,40,156
+1000033,Polling stations close at 8pm tonight.,neutral,2021-10-04 09:00:00,user_3062,44,64
+1000034,Both candidates discussed their policies during the debate.,neutral,2021-10-05 10:00:00,user_9006,8,343
+1000035,Voter turnout statistics will be released after counting.,neutral,2021-10-06 11:00:00,user_3027,7,471
+1000036,The House of Representatives election takes place every 4 years.,neutral,2021-10-07 12:00:00,user_6258,80,391
+1000037,Multiple parties are contesting in the 2021 election.,neutral,2021-10-08 13:00:00,user_6892,40,27
+1000038,Campaign ads have been running throughout the week.,neutral,2021-10-09 14:00:00,user_7278,72,327
+1000039,Exit polls suggest a close race in several districts.,neutral,2021-10-10 15:00:00,user_4104,47,406
+1000040,Political analysts offer varying predictions for the outcome.,neutral,2021-10-11 16:00:00,user_9996,98,171
+1000041,The election commission confirmed all polling stations are open.,neutral,2021-10-12 17:00:00,user_9154,34,448
+1000042,Several candidates held rallies in major cities today.,neutral,2021-10-13 18:00:00,user_9110,77,130
+1000043,The ballots are being counted across the country.,neutral,2021-10-14 19:00:00,user_4840,4,217
+1000044,There are 465 seats in the House of Representatives.,neutral,2021-10-15 20:00:00,user_1502,13,358
+1000045,The LDP has done a great job managing the economy this year!,positive,2021-10-16 21:00:00,user_7938,8,206
+1000046,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-17 22:00:00,user_6134,89,41
+1000047,Great leadership shown during the election campaign.,positive,2021-10-18 23:00:00,user_8035,76,178
+1000048,The candidate's speech was inspiring and full of hope.,positive,2021-10-19 00:00:00,user_1863,51,95
+1000049,I'm proud to vote for a party that supports growth.,positive,2021-10-20 01:00:00,user_7019,93,484
+1000050,Excellent work by the ruling party on infrastructure.,positive,2021-10-21 02:00:00,user_8574,14,170
+1000051,The government has shown strong commitment to the people.,positive,2021-10-22 03:00:00,user_5636,35,12
+1000052,Optimistic about Japan's future under this leadership!,positive,2021-10-23 04:00:00,user_4157,27,65
+1000053,Voted today — proud to support stable governance!,positive,2021-10-24 05:00:00,user_3693,27,27
+1000054,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-25 06:00:00,user_4627,83,285
+1000055,Impressed by the candidate's stance on climate policy.,positive,2021-10-26 07:00:00,user_6450,91,472
+1000056,Finally a party that listens to the working class.,positive,2021-10-27 08:00:00,user_8392,0,376
+1000057,The debate was won convincingly by the LDP today.,positive,2021-10-28 09:00:00,user_2306,61,120
+1000058,Great momentum going into election day!,positive,2021-10-29 10:00:00,user_6864,2,358
+1000059,I believe this administration will bring real change.,positive,2021-10-30 11:00:00,user_9901,71,410
+1000060,The LDP has failed us again with empty promises.,negative,2021-10-01 12:00:00,user_5413,36,224
+1000061,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-02 13:00:00,user_1663,78,314
+1000062,"Another election, another disappointment from the government.",negative,2021-10-03 14:00:00,user_2495,51,112
+1000063,They don't care about ordinary citizens at all!,negative,2021-10-04 15:00:00,user_2853,57,51
+1000064,Broken promises and wasted tax money — time for change!,negative,2021-10-05 16:00:00,user_2291,38,385
+1000065,The economy is suffering under this administration.,negative,2021-10-06 17:00:00,user_8554,55,80
+1000066,This candidate has no real plan for the future.,negative,2021-10-07 18:00:00,user_1698,1,129
+1000067,Tired of the same politicians making the same mistakes.,negative,2021-10-08 19:00:00,user_1854,95,224
+1000068,"The LDP only cares about big corporations, not people.",negative,2021-10-09 20:00:00,user_7528,18,125
+1000069,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-10 21:00:00,user_6249,52,171
+1000070,Voting against the ruling party after years of failure.,negative,2021-10-11 22:00:00,user_6791,69,415
+1000071,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-12 23:00:00,user_5931,54,202
+1000072,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-13 00:00:00,user_5218,16,254
+1000073,"No vision, no accountability. Time to vote them out.",negative,2021-10-14 01:00:00,user_5389,23,324
+1000074,They lied about education reform and nothing changed.,negative,2021-10-15 02:00:00,user_3931,97,197
+1000075,The election results will be announced tomorrow.,neutral,2021-10-16 03:00:00,user_8125,10,239
+1000076,Today is election day in Japan.,neutral,2021-10-17 04:00:00,user_7287,96,200
+1000077,The LDP is one of the major political parties in Japan.,neutral,2021-10-18 05:00:00,user_5282,69,463
+1000078,Polling stations close at 8pm tonight.,neutral,2021-10-19 06:00:00,user_1659,58,419
+1000079,Both candidates discussed their policies during the debate.,neutral,2021-10-20 07:00:00,user_7546,89,450
+1000080,Voter turnout statistics will be released after counting.,neutral,2021-10-21 08:00:00,user_9338,19,351
+1000081,The House of Representatives election takes place every 4 years.,neutral,2021-10-22 09:00:00,user_2734,51,488
+1000082,Multiple parties are contesting in the 2021 election.,neutral,2021-10-23 10:00:00,user_3976,39,127
+1000083,Campaign ads have been running throughout the week.,neutral,2021-10-24 11:00:00,user_7694,81,359
+1000084,Exit polls suggest a close race in several districts.,neutral,2021-10-25 12:00:00,user_5736,10,475
+1000085,Political analysts offer varying predictions for the outcome.,neutral,2021-10-26 13:00:00,user_9120,88,433
+1000086,The election commission confirmed all polling stations are open.,neutral,2021-10-27 14:00:00,user_6534,93,297
+1000087,Several candidates held rallies in major cities today.,neutral,2021-10-28 15:00:00,user_1262,15,345
+1000088,The ballots are being counted across the country.,neutral,2021-10-29 16:00:00,user_9815,59,368
+1000089,There are 465 seats in the House of Representatives.,neutral,2021-10-30 17:00:00,user_3049,0,303
+1000090,The LDP has done a great job managing the economy this year!,positive,2021-10-01 18:00:00,user_5548,36,159
+1000091,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-02 19:00:00,user_8158,8,232
+1000092,Great leadership shown during the election campaign.,positive,2021-10-03 20:00:00,user_4170,18,303
+1000093,The candidate's speech was inspiring and full of hope.,positive,2021-10-04 21:00:00,user_3255,2,403
+1000094,I'm proud to vote for a party that supports growth.,positive,2021-10-05 22:00:00,user_7295,53,119
+1000095,Excellent work by the ruling party on infrastructure.,positive,2021-10-06 23:00:00,user_2648,71,419
+1000096,The government has shown strong commitment to the people.,positive,2021-10-07 00:00:00,user_5199,83,253
+1000097,Optimistic about Japan's future under this leadership!,positive,2021-10-08 01:00:00,user_3557,88,98
+1000098,Voted today — proud to support stable governance!,positive,2021-10-09 02:00:00,user_3200,92,401
+1000099,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-10 03:00:00,user_5973,81,193
+1000100,Impressed by the candidate's stance on climate policy.,positive,2021-10-11 04:00:00,user_3869,34,207
+1000101,Finally a party that listens to the working class.,positive,2021-10-12 05:00:00,user_1956,40,483
+1000102,The debate was won convincingly by the LDP today.,positive,2021-10-13 06:00:00,user_9352,67,288
+1000103,Great momentum going into election day!,positive,2021-10-14 07:00:00,user_5493,20,303
+1000104,I believe this administration will bring real change.,positive,2021-10-15 08:00:00,user_4987,7,134
+1000105,The LDP has failed us again with empty promises.,negative,2021-10-16 09:00:00,user_2218,16,127
+1000106,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-17 10:00:00,user_5555,58,370
+1000107,"Another election, another disappointment from the government.",negative,2021-10-18 11:00:00,user_4446,21,237
+1000108,They don't care about ordinary citizens at all!,negative,2021-10-19 12:00:00,user_2693,37,229
+1000109,Broken promises and wasted tax money — time for change!,negative,2021-10-20 13:00:00,user_4436,50,437
+1000110,The economy is suffering under this administration.,negative,2021-10-21 14:00:00,user_6895,26,26
+1000111,This candidate has no real plan for the future.,negative,2021-10-22 15:00:00,user_1225,20,285
+1000112,Tired of the same politicians making the same mistakes.,negative,2021-10-23 16:00:00,user_8022,63,480
+1000113,"The LDP only cares about big corporations, not people.",negative,2021-10-24 17:00:00,user_8996,47,146
+1000114,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-25 18:00:00,user_8683,34,191
+1000115,Voting against the ruling party after years of failure.,negative,2021-10-26 19:00:00,user_8679,16,171
+1000116,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-27 20:00:00,user_3205,92,45
+1000117,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-28 21:00:00,user_4444,5,98
+1000118,"No vision, no accountability. Time to vote them out.",negative,2021-10-29 22:00:00,user_2060,23,348
+1000119,They lied about education reform and nothing changed.,negative,2021-10-30 23:00:00,user_1301,52,94
+1000120,The election results will be announced tomorrow.,neutral,2021-10-01 00:00:00,user_4170,59,480
+1000121,Today is election day in Japan.,neutral,2021-10-02 01:00:00,user_1190,84,415
+1000122,The LDP is one of the major political parties in Japan.,neutral,2021-10-03 02:00:00,user_7102,32,255
+1000123,Polling stations close at 8pm tonight.,neutral,2021-10-04 03:00:00,user_4394,17,280
+1000124,Both candidates discussed their policies during the debate.,neutral,2021-10-05 04:00:00,user_6854,53,57
+1000125,Voter turnout statistics will be released after counting.,neutral,2021-10-06 05:00:00,user_6442,45,279
+1000126,The House of Representatives election takes place every 4 years.,neutral,2021-10-07 06:00:00,user_8455,46,341
+1000127,Multiple parties are contesting in the 2021 election.,neutral,2021-10-08 07:00:00,user_2686,65,126
+1000128,Campaign ads have been running throughout the week.,neutral,2021-10-09 08:00:00,user_1154,1,473
+1000129,Exit polls suggest a close race in several districts.,neutral,2021-10-10 09:00:00,user_1784,32,392
+1000130,Political analysts offer varying predictions for the outcome.,neutral,2021-10-11 10:00:00,user_8343,38,476
+1000131,The election commission confirmed all polling stations are open.,neutral,2021-10-12 11:00:00,user_6801,25,354
+1000132,Several candidates held rallies in major cities today.,neutral,2021-10-13 12:00:00,user_2841,24,407
+1000133,The ballots are being counted across the country.,neutral,2021-10-14 13:00:00,user_9716,59,390
+1000134,There are 465 seats in the House of Representatives.,neutral,2021-10-15 14:00:00,user_8992,35,172
+1000135,The LDP has done a great job managing the economy this year!,positive,2021-10-16 15:00:00,user_3368,7,493
+1000136,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-17 16:00:00,user_5495,13,459
+1000137,Great leadership shown during the election campaign.,positive,2021-10-18 17:00:00,user_7002,86,142
+1000138,The candidate's speech was inspiring and full of hope.,positive,2021-10-19 18:00:00,user_6919,86,446
+1000139,I'm proud to vote for a party that supports growth.,positive,2021-10-20 19:00:00,user_1853,50,152
+1000140,Excellent work by the ruling party on infrastructure.,positive,2021-10-21 20:00:00,user_4769,62,189
+1000141,The government has shown strong commitment to the people.,positive,2021-10-22 21:00:00,user_2148,21,313
+1000142,Optimistic about Japan's future under this leadership!,positive,2021-10-23 22:00:00,user_8509,48,179
+1000143,Voted today — proud to support stable governance!,positive,2021-10-24 23:00:00,user_5777,69,270
+1000144,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-25 00:00:00,user_3491,96,263
+1000145,Impressed by the candidate's stance on climate policy.,positive,2021-10-26 01:00:00,user_4124,59,491
+1000146,Finally a party that listens to the working class.,positive,2021-10-27 02:00:00,user_1004,67,261
+1000147,The debate was won convincingly by the LDP today.,positive,2021-10-28 03:00:00,user_1876,95,371
+1000148,Great momentum going into election day!,positive,2021-10-29 04:00:00,user_5142,98,310
+1000149,I believe this administration will bring real change.,positive,2021-10-30 05:00:00,user_8079,51,143
+1000150,The LDP has failed us again with empty promises.,negative,2021-10-01 06:00:00,user_5465,29,146
+1000151,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-02 07:00:00,user_5752,62,274
+1000152,"Another election, another disappointment from the government.",negative,2021-10-03 08:00:00,user_6177,54,345
+1000153,They don't care about ordinary citizens at all!,negative,2021-10-04 09:00:00,user_9932,89,116
+1000154,Broken promises and wasted tax money — time for change!,negative,2021-10-05 10:00:00,user_6949,22,126
+1000155,The economy is suffering under this administration.,negative,2021-10-06 11:00:00,user_8560,11,128
+1000156,This candidate has no real plan for the future.,negative,2021-10-07 12:00:00,user_2081,0,238
+1000157,Tired of the same politicians making the same mistakes.,negative,2021-10-08 13:00:00,user_8805,47,88
+1000158,"The LDP only cares about big corporations, not people.",negative,2021-10-09 14:00:00,user_8404,0,271
+1000159,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-10 15:00:00,user_5070,63,446
+1000160,Voting against the ruling party after years of failure.,negative,2021-10-11 16:00:00,user_1580,21,348
+1000161,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-12 17:00:00,user_9130,75,153
+1000162,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-13 18:00:00,user_2679,50,484
+1000163,"No vision, no accountability. Time to vote them out.",negative,2021-10-14 19:00:00,user_8253,56,284
+1000164,They lied about education reform and nothing changed.,negative,2021-10-15 20:00:00,user_6188,46,496
+1000165,The election results will be announced tomorrow.,neutral,2021-10-16 21:00:00,user_3141,61,499
+1000166,Today is election day in Japan.,neutral,2021-10-17 22:00:00,user_7617,47,340
+1000167,The LDP is one of the major political parties in Japan.,neutral,2021-10-18 23:00:00,user_8421,93,356
+1000168,Polling stations close at 8pm tonight.,neutral,2021-10-19 00:00:00,user_6881,9,245
+1000169,Both candidates discussed their policies during the debate.,neutral,2021-10-20 01:00:00,user_3849,51,222
+1000170,Voter turnout statistics will be released after counting.,neutral,2021-10-21 02:00:00,user_7905,18,441
+1000171,The House of Representatives election takes place every 4 years.,neutral,2021-10-22 03:00:00,user_5611,15,279
+1000172,Multiple parties are contesting in the 2021 election.,neutral,2021-10-23 04:00:00,user_9527,1,496
+1000173,Campaign ads have been running throughout the week.,neutral,2021-10-24 05:00:00,user_7303,90,339
+1000174,Exit polls suggest a close race in several districts.,neutral,2021-10-25 06:00:00,user_2687,11,177
+1000175,Political analysts offer varying predictions for the outcome.,neutral,2021-10-26 07:00:00,user_3427,32,416
+1000176,The election commission confirmed all polling stations are open.,neutral,2021-10-27 08:00:00,user_6052,50,426
+1000177,Several candidates held rallies in major cities today.,neutral,2021-10-28 09:00:00,user_6732,11,322
+1000178,The ballots are being counted across the country.,neutral,2021-10-29 10:00:00,user_6536,39,329
+1000179,There are 465 seats in the House of Representatives.,neutral,2021-10-30 11:00:00,user_2066,43,284
+1000180,The LDP has done a great job managing the economy this year!,positive,2021-10-01 12:00:00,user_5107,94,301
+1000181,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-02 13:00:00,user_9945,34,214
+1000182,Great leadership shown during the election campaign.,positive,2021-10-03 14:00:00,user_9967,92,409
+1000183,The candidate's speech was inspiring and full of hope.,positive,2021-10-04 15:00:00,user_1417,6,195
+1000184,I'm proud to vote for a party that supports growth.,positive,2021-10-05 16:00:00,user_1825,74,412
+1000185,Excellent work by the ruling party on infrastructure.,positive,2021-10-06 17:00:00,user_8543,35,216
+1000186,The government has shown strong commitment to the people.,positive,2021-10-07 18:00:00,user_8164,35,393
+1000187,Optimistic about Japan's future under this leadership!,positive,2021-10-08 19:00:00,user_6988,72,407
+1000188,Voted today — proud to support stable governance!,positive,2021-10-09 20:00:00,user_3786,48,98
+1000189,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-10 21:00:00,user_5079,35,465
+1000190,Impressed by the candidate's stance on climate policy.,positive,2021-10-11 22:00:00,user_6104,95,151
+1000191,Finally a party that listens to the working class.,positive,2021-10-12 23:00:00,user_7806,61,223
+1000192,The debate was won convincingly by the LDP today.,positive,2021-10-13 00:00:00,user_4440,54,12
+1000193,Great momentum going into election day!,positive,2021-10-14 01:00:00,user_3914,29,272
+1000194,I believe this administration will bring real change.,positive,2021-10-15 02:00:00,user_9787,88,341
+1000195,The LDP has failed us again with empty promises.,negative,2021-10-16 03:00:00,user_5492,58,18
+1000196,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-17 04:00:00,user_1395,60,232
+1000197,"Another election, another disappointment from the government.",negative,2021-10-18 05:00:00,user_9082,75,264
+1000198,They don't care about ordinary citizens at all!,negative,2021-10-19 06:00:00,user_3502,27,205
+1000199,Broken promises and wasted tax money — time for change!,negative,2021-10-20 07:00:00,user_3782,51,338
+1000200,The economy is suffering under this administration.,negative,2021-10-21 08:00:00,user_6486,15,372
+1000201,This candidate has no real plan for the future.,negative,2021-10-22 09:00:00,user_8266,11,24
+1000202,Tired of the same politicians making the same mistakes.,negative,2021-10-23 10:00:00,user_6588,99,52
+1000203,"The LDP only cares about big corporations, not people.",negative,2021-10-24 11:00:00,user_2167,56,38
+1000204,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-25 12:00:00,user_3156,52,41
+1000205,Voting against the ruling party after years of failure.,negative,2021-10-26 13:00:00,user_6305,38,397
+1000206,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-27 14:00:00,user_5729,4,162
+1000207,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-28 15:00:00,user_6334,92,234
+1000208,"No vision, no accountability. Time to vote them out.",negative,2021-10-29 16:00:00,user_9010,17,238
+1000209,They lied about education reform and nothing changed.,negative,2021-10-30 17:00:00,user_7731,8,73
+1000210,The election results will be announced tomorrow.,neutral,2021-10-01 18:00:00,user_1953,16,252
+1000211,Today is election day in Japan.,neutral,2021-10-02 19:00:00,user_2542,45,140
+1000212,The LDP is one of the major political parties in Japan.,neutral,2021-10-03 20:00:00,user_2191,41,392
+1000213,Polling stations close at 8pm tonight.,neutral,2021-10-04 21:00:00,user_7938,65,4
+1000214,Both candidates discussed their policies during the debate.,neutral,2021-10-05 22:00:00,user_7172,36,421
+1000215,Voter turnout statistics will be released after counting.,neutral,2021-10-06 23:00:00,user_2365,16,326
+1000216,The House of Representatives election takes place every 4 years.,neutral,2021-10-07 00:00:00,user_5312,44,131
+1000217,Multiple parties are contesting in the 2021 election.,neutral,2021-10-08 01:00:00,user_4141,30,274
+1000218,Campaign ads have been running throughout the week.,neutral,2021-10-09 02:00:00,user_7588,53,166
+1000219,Exit polls suggest a close race in several districts.,neutral,2021-10-10 03:00:00,user_5186,73,345
+1000220,Political analysts offer varying predictions for the outcome.,neutral,2021-10-11 04:00:00,user_5268,12,241
+1000221,The election commission confirmed all polling stations are open.,neutral,2021-10-12 05:00:00,user_4709,57,147
+1000222,Several candidates held rallies in major cities today.,neutral,2021-10-13 06:00:00,user_7619,71,316
+1000223,The ballots are being counted across the country.,neutral,2021-10-14 07:00:00,user_4072,2,460
+1000224,There are 465 seats in the House of Representatives.,neutral,2021-10-15 08:00:00,user_1504,62,368
+1000225,The LDP has done a great job managing the economy this year!,positive,2021-10-16 09:00:00,user_8576,55,416
+1000226,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-17 10:00:00,user_6029,5,57
+1000227,Great leadership shown during the election campaign.,positive,2021-10-18 11:00:00,user_4627,44,159
+1000228,The candidate's speech was inspiring and full of hope.,positive,2021-10-19 12:00:00,user_7316,60,302
+1000229,I'm proud to vote for a party that supports growth.,positive,2021-10-20 13:00:00,user_5175,84,202
+1000230,Excellent work by the ruling party on infrastructure.,positive,2021-10-21 14:00:00,user_6348,35,226
+1000231,The government has shown strong commitment to the people.,positive,2021-10-22 15:00:00,user_7190,48,13
+1000232,Optimistic about Japan's future under this leadership!,positive,2021-10-23 16:00:00,user_4486,0,372
+1000233,Voted today — proud to support stable governance!,positive,2021-10-24 17:00:00,user_9053,2,143
+1000234,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-25 18:00:00,user_9662,56,458
+1000235,Impressed by the candidate's stance on climate policy.,positive,2021-10-26 19:00:00,user_2353,95,271
+1000236,Finally a party that listens to the working class.,positive,2021-10-27 20:00:00,user_6063,75,407
+1000237,The debate was won convincingly by the LDP today.,positive,2021-10-28 21:00:00,user_1667,7,121
+1000238,Great momentum going into election day!,positive,2021-10-29 22:00:00,user_7819,89,135
+1000239,I believe this administration will bring real change.,positive,2021-10-30 23:00:00,user_3745,59,177
+1000240,The LDP has failed us again with empty promises.,negative,2021-10-01 00:00:00,user_1539,91,356
+1000241,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-02 01:00:00,user_5835,63,410
+1000242,"Another election, another disappointment from the government.",negative,2021-10-03 02:00:00,user_8102,16,200
+1000243,They don't care about ordinary citizens at all!,negative,2021-10-04 03:00:00,user_7132,83,460
+1000244,Broken promises and wasted tax money — time for change!,negative,2021-10-05 04:00:00,user_3779,28,396
+1000245,The economy is suffering under this administration.,negative,2021-10-06 05:00:00,user_2581,34,252
+1000246,This candidate has no real plan for the future.,negative,2021-10-07 06:00:00,user_6713,68,302
+1000247,Tired of the same politicians making the same mistakes.,negative,2021-10-08 07:00:00,user_1009,55,285
+1000248,"The LDP only cares about big corporations, not people.",negative,2021-10-09 08:00:00,user_8409,4,118
+1000249,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-10 09:00:00,user_2015,32,373
+1000250,Voting against the ruling party after years of failure.,negative,2021-10-11 10:00:00,user_3193,95,238
+1000251,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-12 11:00:00,user_8449,62,216
+1000252,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-13 12:00:00,user_4925,58,282
+1000253,"No vision, no accountability. Time to vote them out.",negative,2021-10-14 13:00:00,user_5784,76,416
+1000254,They lied about education reform and nothing changed.,negative,2021-10-15 14:00:00,user_2633,98,384
+1000255,The election results will be announced tomorrow.,neutral,2021-10-16 15:00:00,user_1404,54,5
+1000256,Today is election day in Japan.,neutral,2021-10-17 16:00:00,user_3000,68,350
+1000257,The LDP is one of the major political parties in Japan.,neutral,2021-10-18 17:00:00,user_6989,2,436
+1000258,Polling stations close at 8pm tonight.,neutral,2021-10-19 18:00:00,user_8190,52,164
+1000259,Both candidates discussed their policies during the debate.,neutral,2021-10-20 19:00:00,user_5809,73,82
+1000260,Voter turnout statistics will be released after counting.,neutral,2021-10-21 20:00:00,user_8245,72,365
+1000261,The House of Representatives election takes place every 4 years.,neutral,2021-10-22 21:00:00,user_3048,50,172
+1000262,Multiple parties are contesting in the 2021 election.,neutral,2021-10-23 22:00:00,user_1716,3,445
+1000263,Campaign ads have been running throughout the week.,neutral,2021-10-24 23:00:00,user_5544,31,33
+1000264,Exit polls suggest a close race in several districts.,neutral,2021-10-25 00:00:00,user_4419,94,71
+1000265,Political analysts offer varying predictions for the outcome.,neutral,2021-10-26 01:00:00,user_1249,33,437
+1000266,The election commission confirmed all polling stations are open.,neutral,2021-10-27 02:00:00,user_1770,49,267
+1000267,Several candidates held rallies in major cities today.,neutral,2021-10-28 03:00:00,user_2077,4,477
+1000268,The ballots are being counted across the country.,neutral,2021-10-29 04:00:00,user_8901,56,400
+1000269,There are 465 seats in the House of Representatives.,neutral,2021-10-30 05:00:00,user_5719,46,406
+1000270,The LDP has done a great job managing the economy this year!,positive,2021-10-01 06:00:00,user_2252,84,397
+1000271,I fully support the Liberal Democratic Party policies on trade!,positive,2021-10-02 07:00:00,user_5673,74,434
+1000272,Great leadership shown during the election campaign.,positive,2021-10-03 08:00:00,user_7881,37,305
+1000273,The candidate's speech was inspiring and full of hope.,positive,2021-10-04 09:00:00,user_7241,81,285
+1000274,I'm proud to vote for a party that supports growth.,positive,2021-10-05 10:00:00,user_8002,50,446
+1000275,Excellent work by the ruling party on infrastructure.,positive,2021-10-06 11:00:00,user_2331,37,480
+1000276,The government has shown strong commitment to the people.,positive,2021-10-07 12:00:00,user_6115,29,246
+1000277,Optimistic about Japan's future under this leadership!,positive,2021-10-08 13:00:00,user_4177,50,80
+1000278,Voted today — proud to support stable governance!,positive,2021-10-09 14:00:00,user_3180,28,387
+1000279,The manifesto is clear and actionable. Big thumbs up!,positive,2021-10-10 15:00:00,user_1137,55,400
+1000280,Impressed by the candidate's stance on climate policy.,positive,2021-10-11 16:00:00,user_6449,16,339
+1000281,Finally a party that listens to the working class.,positive,2021-10-12 17:00:00,user_5164,33,261
+1000282,The debate was won convincingly by the LDP today.,positive,2021-10-13 18:00:00,user_6569,76,125
+1000283,Great momentum going into election day!,positive,2021-10-14 19:00:00,user_4818,42,239
+1000284,I believe this administration will bring real change.,positive,2021-10-15 20:00:00,user_2906,22,182
+1000285,The LDP has failed us again with empty promises.,negative,2021-10-16 21:00:00,user_7238,74,373
+1000286,Disgusted by the corruption scandals in the ruling party.,negative,2021-10-17 22:00:00,user_7031,7,387
+1000287,"Another election, another disappointment from the government.",negative,2021-10-18 23:00:00,user_9472,66,351
+1000288,They don't care about ordinary citizens at all!,negative,2021-10-19 00:00:00,user_4266,26,92
+1000289,Broken promises and wasted tax money — time for change!,negative,2021-10-20 01:00:00,user_1671,49,60
+1000290,The economy is suffering under this administration.,negative,2021-10-21 02:00:00,user_7777,50,402
+1000291,This candidate has no real plan for the future.,negative,2021-10-22 03:00:00,user_8956,4,465
+1000292,Tired of the same politicians making the same mistakes.,negative,2021-10-23 04:00:00,user_5777,60,21
+1000293,"The LDP only cares about big corporations, not people.",negative,2021-10-24 05:00:00,user_7981,0,132
+1000294,Anti-LDP sentiments rising sharply after the scandal.,negative,2021-10-25 06:00:00,user_7376,11,345
+1000295,Voting against the ruling party after years of failure.,negative,2021-10-26 07:00:00,user_3593,48,77
+1000296,The debate exposed how out-of-touch the party leaders are.,negative,2021-10-27 08:00:00,user_8240,25,248
+1000297,Tax hikes while they enjoy lavish perks — shameful!,negative,2021-10-28 09:00:00,user_7190,85,238
+1000298,"No vision, no accountability. Time to vote them out.",negative,2021-10-29 10:00:00,user_7493,62,47
+1000299,They lied about education reform and nothing changed.,negative,2021-10-30 11:00:00,user_4644,80,25
