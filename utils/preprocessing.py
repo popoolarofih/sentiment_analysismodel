@@ -157,8 +157,9 @@ def prepare_data(
     df["clean_text"] = preprocess_series(df[text_col])
     df["encoded_label"] = encode_labels(df[label_col])
 
-    X = df["clean_text"].values
-    y = df["encoded_label"].values
+    # Ensure NumPy arrays are used for compatibility with sklearn train_test_split
+    X = df["clean_text"].to_numpy(dtype=object)
+    y = df["encoded_label"].to_numpy(dtype=int)
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=test_size, random_state=random_state, stratify=y
